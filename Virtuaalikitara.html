@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtuaalikitara</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #261c24; /* Hieman pinkkiin vivahtava tumma tausta */
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            color: #ffb6c1; /* Vaaleanpinkki otsikko */
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+        p {
+            color: #ffc0cb;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+        .guitar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #36222e; /* Söpö pinkin sävyinen kehys */
+            padding: 40px 20px;
+            border-radius: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+            border: 2px solid #ffb6c1;
+        }
+        .string {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #ffb6c1, #ffffff, #ffb6c1);
+            margin: 18px 0;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .string:hover {
+            background: linear-gradient(to right, #ff69b4, #ff1493, #ff69b4);
+            box-shadow: 0 0 15px #ff69b4;
+        }
+        .string:active {
+            transform: scaleY(1.5);
+        }
+        .string span {
+            position: absolute;
+            left: -40px;
+            top: -8px;
+            font-weight: bold;
+            color: #ffb6c1;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎸 Virtuaalikitara</h1>
+    <p>Klikkaa kitaran kieliä soittaaksesi voimakkaampia, söpöjä säveliä!</p>
+
+    <div class="guitar-container">
+        <!-- Kieli 1 (Korkea E) -->
+        <div class="string" onclick="playSound(329.63)"><span>E</span></div>
+        <!-- Kieli 2 (B) -->
+        <div class="string" onclick="playSound(246.94)"><span>A</span></div>
+        <!-- Kieli 3 (G) -->
+        <div class="string" onclick="playSound(196.00)"><span>D</span></div>
+        <!-- Kieli 4 (D) -->
+        <div class="string" onclick="playSound(146.83)"><span>G</span></div>
+        <!-- Kieli 5 (A) -->
+        <div class="string" onclick="playSound(110.00)"><span>B</span></div>
+        <!-- Kieli 6 (Matala E) -->
+        <div class="string" onclick="playSound(82.41)"><span>E</span></div>
+    </div>
+
+    <script>
+        // Web Audio API -funktio isommalla äänenvoimakkuudella
+        function playSound(frequency) {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+            // Nostettu äänenvoimakkuutta (0.2 -> 0.4)
+            gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 1.5);
+        }
+    </script>
+
+</body>
+</html>

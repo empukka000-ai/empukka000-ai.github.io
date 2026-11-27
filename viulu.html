@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Virtuaali viulu </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+            color: #5c4033;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .violin-container {
+            background: #fff0f3;
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.5);
+            text-align: center;
+            border: 4px solid #ff85a1;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #d81159;
+            font-family: serif;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #8c5e68;
+            margin-bottom: 25px;
+        }
+
+        .strings {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .string {
+            background: #ffb3c1;
+            height: 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            border: 1px solid #ff7096;
+        }
+
+        .string:hover {
+            background: #ff85a1;
+            transform: scale(1.02);
+        }
+
+        .string:active {
+            background: #ff4d6d;
+        }
+
+        .string span {
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .bow-area {
+            margin-top: 15px;
+        }
+
+        .bow-btn {
+            background: #ff4d6d;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+        }
+
+        .bow-btn:hover {
+            background: #ff7096;
+            transform: translateY(-2px);
+        }
+
+        .bow-btn:active {
+            transform: translateY(0);
+        }
+
+        .instructions {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #b5838d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="violin-container">
+        <h1> Baby Pink -Viulu </h1>
+        <p>Soita klikkaamalla kieliä tai näppäimistöllä (A, S, D, F)</p>
+        
+        <div class="strings">
+            <!-- E-kieli -->
+            <div class="string" onclick="playTone(659.25)" data-key="KeyF">
+                <span>E-kieli (Korkea) </span>
+                <span>[F]</span>
+            </div>
+            <!-- A-kieli -->
+            <div class="string" onclick="playTone(440.00)" data-key="KeyD">
+                <span>A-kieli </span>
+                <span>[D]</span>
+            </div>
+            <!-- D-kieli -->
+            <div class="string" onclick="playTone(293.66)" data-key="KeyS">
+                <span>D-kieli </span>
+                <span>[S]</span>
+            </div>
+            <!-- G-kieli -->
+            <div class="string" onclick="playTone(196.00)" data-key="KeyA">
+                <span>G-kieli (Matala) </span>
+                <span>[A]</span>
+            </div>
+        </div>
+
+        <div class="bow-area">
+            <button class="bow-btn" onclick="playRandomMelodia()">Soita melodia 🎵</button>
+        </div>
+
+        <div class="instructions">
+            Vinkki: Klikkaa ensin "Soita melodia" -nappia, jotta äänet aktivoituvat!
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+
+        async function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+        }
+
+        async function playTone(freq) {
+            await initAudio();
+
+            let osc = audioCtx.createOscillator();
+            let gainNode = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            const now = audioCtx.currentTime;
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(0.3, now + 0.05); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + 1.2); 
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.2);
+        }
+
+        window.addEventListener('keydown', async (e) => {
+            if (e.repeat) return;
+            const stringMap = {
+                'KeyA': 196.00,
+                'KeyS': 293.66,
+                'KeyD': 440.00,
+                'KeyF': 659.25
+            };
+            
+            if (stringMap[e.code]) {
+                await playTone(stringMap[e.code]);
+                const el = document.querySelector(`[data-key="${e.code}"]`);
+                if (el) {
+                    el.style.background = '#fff';
+                    setTimeout(() => el.style.background = '', 150);
+                }
+            }
+        });
+
+        function playRandomMelodia() {
+            const notes = [196.00, 293.66, 440.00, 659.25, 440.00, 293.66];
+            notes.forEach((note, index) => {
+                setTimeout(() => {
+                    playTone(note);
+                }, index * 300);
+            });
+        }
+    </script>
+</body>
+</html>

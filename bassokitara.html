@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinkki Basso</title>
+  <style>
+    :root {
+      --pink: #ff2d95;
+      --black: #09070b;
+      --dark: #17121a;
+      --muted: #b8aab6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background:
+        radial-gradient(ellipse at 50% 0%, #351126 0, transparent 55%),
+        var(--black);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    main {
+      width: min(760px, 100%);
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid #482139;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #1b121a, #100d12);
+      box-shadow: 0 20px 70px #0009, 0 0 35px #ff2d9515;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--pink);
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      letter-spacing: -2px;
+      text-shadow: 0 0 24px #ff2d9555;
+    }
+
+    .subtitle {
+      margin: 8px 0 28px;
+      color: var(--muted);
+    }
+
+    .bass {
+      position: relative;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      min-height: 310px;
+      overflow: hidden;
+      border: 2px solid #63304e;
+      border-radius: 18px;
+      background: #0c0a0e;
+    }
+
+    .frets {
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      background: #211822;
+      border-right: 5px solid #8c7585;
+    }
+
+    .fret {
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid #594b58;
+      color: #e5d8e2;
+      font-size: 13px;
+    }
+
+    .strings {
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      padding: 16px 12px;
+    }
+
+    .string {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .string::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-radius: 5px;
+      background: linear-gradient(white, #8a7181);
+      box-shadow: 0 0 7px #ff2d9533;
+      transition: background .12s, box-shadow .12s, transform .12s;
+    }
+
+    .string:hover::before,
+    .string.playing::before {
+      background: var(--pink);
+      box-shadow: 0 0 14px var(--pink);
+      transform: scaleY(1.7);
+    }
+
+    .note {
+      z-index: 1;
+      margin-left: 12px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      color: white;
+      background: #171019e8;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    .control-button {
+      padding: 11px 17px;
+      border: 1px solid var(--pink);
+      border-radius: 10px;
+      color: white;
+      background: #301426;
+      cursor: pointer;
+    }
+
+    .control-button:hover {
+      background: #51203d;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    input[type="range"] { accent-color: var(--pink); }
+
+    .hint {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    kbd {
+      padding: 2px 7px;
+      border: 1px solid #624157;
+      border-radius: 5px;
+      color: white;
+      background: #211822;
+    }
+
+    @media (max-width: 480px) {
+      .bass { grid-template-columns: 54px 1fr; min-height: 270px; }
+      .fret { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pinkki Basso</h1>
+    <p class="subtitle">Nappaa kiinni kielistä ja soita oma bassokuviosi.</p>
+
+    <section class="bass" aria-label="Soitettava bassokitara">
+      <div class="frets" aria-hidden="true">
+        <div class="fret">G</div>
+        <div class="fret">D</div>
+        <div class="fret">A</div>
+        <div class="fret">E</div>
+      </div>
+
+      <div class="strings">
+        <button class="string" data-note="98" aria-label="Soita G-kieli, G2">
+          <span class="note">G2 · A</span>
+        </button>
+        <button class="string" data-note="73.42" aria-label="Soita D-kieli, D2">
+          <span class="note">D2 · S</span>
+        </button>
+        <button class="string" data-note="55" aria-label="Soita A-kieli, A1">
+          <span class="note">A1 · D</span>
+        </button>
+        <button class="string" data-note="41.2" aria-label="Soita E-kieli, E1">
+          <span class="note">E1 · F</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="control-button" id="playAll">Soita kaikki kielet</button>
+      <label>
+        Äänenvoimakkuus
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.65">
+      </label>
+    </div>
+
+    <p class="hint">
+      Klikkaa kieliä tai käytä näppäimiä
+      <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd>.
+      Ääni käynnistyy ensimmäisestä klikkauksesta.
+    </p>
+  </main>
+
+  <script>
+    let audioContext;
+    let masterGain;
+
+    function startAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = Number(document.querySelector("#volume").value);
+        masterGain.connect(audioContext.destination);
+      }
+
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+    }
+
+    function pluck(frequency, button) {
+      startAudio();
+
+      const now = audioContext.currentTime;
+      const gain = audioContext.createGain();
+      const oscillator = audioContext.createOscillator();
+      const filter = audioContext.createBiquadFilter();
+
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(frequency, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(900, now);
+      filter.frequency.exponentialRampToValueAtTime(180, now + 0.55);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.8, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+      oscillator.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      oscillator.start(now);
+      oscillator.stop(now + 1.15);
+
+      button.classList.add("playing");
+      setTimeout(() => button.classList.remove("playing"), 160);
+    }
+
+    const strings = [...document.querySelectorAll(".string")];
+
+    strings.forEach((button) => {
+      button.addEventListener("click", () => {
+        pluck(Number(button.dataset.note), button);
+      });
+    });
+
+    const keys = { a: 0, s: 1, d: 2, f: 3 };
+
+    document.addEventListener("keydown", (event) => {
+      if (event.repeat) return;
+      const index = keys[event.key.toLowerCase()];
+      if (index !== undefined) {
+        const button = strings[index];
+        pluck(Number(button.dataset.note), button);
+      }
+    });
+
+    document.querySelector("#volume").addEventListener("input", (event) => {
+      if (masterGain) masterGain.gain.value = Number(event.target.value);
+    });
+
+    document.querySelector("#playAll").addEventListener("click", () => {
+      strings.forEach((button, index) => {
+        setTimeout(() => pluck(Number(button.dataset.note), button), index * 180);
+      });
+    });
+  </script>
+</body>
+</html>

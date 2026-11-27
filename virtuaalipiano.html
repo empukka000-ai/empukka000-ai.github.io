@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Söpö Baby Pink -Piano ✨</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+            color: #5c4033;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .piano-container {
+            background: #fff0f3;
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 12px 30px rgba(255, 182, 193, 0.6);
+            text-align: center;
+            border: 4px solid #ff85a1;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #d81159;
+            font-family: serif;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #8c5e68;
+            margin-bottom: 30px;
+        }
+
+        .piano-keyboard {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            background: #ff7096;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .key {
+            background: #ffffff;
+            border: 2px solid #ffccd5;
+            width: 60px;
+            height: 180px;
+            border-radius: 0 0 15px 15px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 15px;
+            transition: background 0.1s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            user-select: none;
+        }
+
+        .key:hover {
+            background: #fff0f3;
+        }
+
+        .key:active, .key.active {
+            background: #ffb3c1;
+            transform: translateY(3px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .key .note-name {
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #d81159;
+        }
+
+        .key .key-letter {
+            font-size: 0.75rem;
+            color: #b5838d;
+            margin-top: 5px;
+        }
+
+        .instructions {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #b5838d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="piano-container">
+        <h1> virtuaali Piano </h1>
+        <p>Soita klikkaamalla koskettimia tai näppäimistön kirjaimilla (A, S, D, F, G, H, J)</p>
+        
+        <div class="piano-keyboard">
+            <!-- C -->
+            <div class="key" data-note="C" data-key="KeyA" onclick="playNote('C')">
+                <span class="note-name">C</span>
+                <span class="key-letter">A</span>
+            </div>
+            <!-- D -->
+            <div class="key" data-note="D" data-key="KeyS" onclick="playNote('D')">
+                <span class="note-name">D</span>
+                <span class="key-letter">S</span>
+            </div>
+            <!-- E -->
+            <div class="key" data-note="E" data-key="KeyD" onclick="playNote('E')">
+                <span class="note-name">E</span>
+                <span class="key-letter">D</span>
+            </div>
+            <!-- F -->
+            <div class="key" data-note="F" data-key="KeyF" onclick="playNote('F')">
+                <span class="note-name">F</span>
+                <span class="key-letter">F</span>
+            </div>
+            <!-- G -->
+            <div class="key" data-note="G" data-key="KeyG" onclick="playNote('G')">
+                <span class="note-name">G</span>
+                <span class="key-letter">G</span>
+            </div>
+            <!-- A -->
+            <div class="key" data-note="A" data-key="KeyH" onclick="playNote('A')">
+                <span class="note-name">A</span>
+                <span class="key-letter">H</span>
+            </div>
+            <!-- B -->
+            <div class="key" data-note="B" data-key="KeyJ" onclick="playNote('B')">
+                <span class="note-name">B</span>
+                <span class="key-letter">J</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            🌸 Vinkki: Varmista, että tietokoneesi äänet ovat päällä!
+        </div>
+    </div>
+
+    <!-- Äänitiedostot (käytetään luotettavia, julkisia pianon ääninäytteitä) -->
+    <audio id="audio-C" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/c4.mp3"></audio>
+    <audio id="audio-D" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/d4.mp3"></audio>
+    <audio id="audio-E" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/e4.mp3"></audio>
+    <audio id="audio-F" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/f4.mp3"></audio>
+    <audio id="audio-G" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/g4.mp3"></audio>
+    <audio id="audio-A" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/a4.mp3"></audio>
+    <audio id="audio-B" src="https://cdn.jsdelivr.net/gh/kevinjycui/virtual-piano@master/public/assets/notes/b4.mp3"></audio>
+
+    <script>
+        function playNote(note) {
+            const audio = document.getElementById(`audio-${note}`);
+            if (audio) {
+                audio.currentTime = 0; // Aloitetaan ääni alusta, jos painetaan nopeasti uudelleen
+                audio.play().catch(e => console.log("Äänen toisto vaatii vuorovaikutusta"));
+            }
+
+            // Visuaalinen tehoste koskettimelle
+            const keyEl = document.querySelector(`[data-note="${note}"]`);
+            if (keyEl) {
+                keyEl.classList.add('active');
+                setTimeout(() => keyEl.classList.remove('active'), 150);
+            }
+        }
+
+        // Näppäimistökuuntelija
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            const keyMap = {
+                'KeyA': 'C',
+                'KeyS': 'D',
+                'KeyD': 'E',
+                'KeyF': 'F',
+                'KeyG': 'G',
+                'KeyH': 'A',
+                'KeyJ': 'B'
+            };
+
+            const note = keyMap[e.code];
+            if (note) {
+                playNote(note);
+            }
+        });
+    </script>
+</body>
+</html>
